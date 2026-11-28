@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    An hourglass on the desktop that is also a pomodoro timer: twenty-five minutes of sand by
+    default. Click it to start or pause, double-click to turn it over, drag it about (the sand
+    sloshes and the glass swings), throw it and it bounces off the edge of the screen, shake it
+    to put all the sand back.
+
+    Built on the same furniture as the lava lamp and the strips - a transparent, never-focused,
+    always-on-top window with everything else in the tray - except that this one answers the
+    mouse, so the window is shrink-wrapped round the glass rather than laid over the desktop.
+
+    net11.0-windows because the window styles, the region and the chime are Win32.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Hourglass</RootNamespace>
+    <AssemblyName>Hourglass</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\MeddlingIdiot.ico</ApplicationIcon>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+</Project>
