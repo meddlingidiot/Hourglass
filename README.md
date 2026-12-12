@@ -16,7 +16,7 @@ turn it over part-way and you get back exactly the time that had run.
 | Mouse wheel | a minute longer or shorter (Shift: five) |
 
 Everything else — how long, how big, how solid, the time underneath, the chime, starting with
-Windows — is on the tray icon. Colours are in `%AppData%\MeddlingIdiot.Hourglass\hourglass.json`.
+Windows — is on the tray icon. Colors are in `%AppData%\MeddlingIdiot.Hourglass\hourglass.json`.
 
 ## Layout
 
@@ -31,4 +31,7 @@ Windows — is on the tray icon. Colours are in `%AppData%\MeddlingIdiot.Hourgla
     dotnet test Hourglass.slnx
     dotnet run --project Hourglass
 
-Not yet here: the Fallout build, Velopack and an installer.
+The release build is Fallout's, in `build/Build.cs`. GitHub Actions runs it on every push to `main`,
+`feature/**` and `bugfix/**`: it tests, then packs and uploads a Velopack installer. From `main` that
+is the stable one, and the version is tagged and released on GitHub too. Other branches make
+prereleases.
