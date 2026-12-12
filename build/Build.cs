@@ -1,3 +1,4 @@
+using System;
 using Fallout.Common;
 using Fallout.Solutions;
 using Automation.Fallout.Components;
@@ -12,8 +13,16 @@ using Automation.Fallout.Components.Parameters;
 public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
 {
 
-    public static int Main() => Execute<Build>(
-        y => ((IVelopack)y).ReleaseVelopack);
+    public static int Main()
+    {
+        // For a pull request AppVeyor puts the merged code on a local "main", and GitVersion then
+        // moves to the pull request's own branch. It takes that move for a bug of its own and stops
+        // the build, unless it is told to carry on.
+        if (Environment.GetEnvironmentVariable("APPVEYOR_PULL_REQUEST_NUMBER") is { Length: > 0 })
+            Environment.SetEnvironmentVariable("IGNORE_NORMALISATION_GIT_HEAD_MOVE", "1");
+
+        return Execute<Build>(y => ((IVelopack)y).ReleaseVelopack);
+    }
 
     string IHasVelopack.VelopackProjectName => "Hourglass";
     string IHasVelopack.VelopackIconPath => @"Hourglass\Assets\MeddlingIdiot.ico";
